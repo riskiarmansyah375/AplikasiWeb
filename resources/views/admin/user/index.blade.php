@@ -4,87 +4,81 @@
 
 <div class="app-content-header">
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-6">
-                <h3 class="mb-0">Data User</h3>
-            </div>
-        </div>
+        <h3 class="mb-0">Data User</h3>
     </div>
 </div>
 
 <div class="app-content">
     <div class="container-fluid">
 
+        {{-- SUCCESS --}}
         @if(session('success'))
         <div class="alert alert-success">
             {{ session('success') }}
         </div>
         @endif
 
+        {{-- BUTTON --}}
         <a href="{{ route('user.create') }}" class="btn btn-primary mb-3">
-            Create User
+            + Create User
         </a>
 
         <div class="card">
-
             <div class="card-body">
 
                 <table class="table table-bordered table-striped">
-
                     <thead>
                         <tr>
-                            <th>No</th>
-                            <th>Name</th>
+                            <th width="50">No</th>
+                            <th>Nama</th>
                             <th>Email</th>
                             <th>Role</th>
-                            <th width="150">Action</th>
+                            <th width="180">Action</th>
                         </tr>
                     </thead>
 
                     <tbody>
 
-                        @foreach($users as $key => $user)
+                        @forelse($users as $user)
 
                         <tr>
-
-                            <td>{{ $key + 1 }}</td>
+                            <td>{{ $loop->iteration }}</td>
                             <td>{{ $user->name }}</td>
                             <td>{{ $user->email }}</td>
+                            <td>{{ $user->role->name ?? '-' }}</td>
 
                             <td>
-                                {{ $user->role->name ?? '-' }}
-                            </td>
-
-                            <td>
-
-                                <a href="{{ route('user.edit',$user->id) }}" class="btn btn-warning btn-sm">
+                                <a href="{{ route('user.edit', $user->id) }}" class="btn btn-warning btn-sm">
                                     Edit
                                 </a>
 
-                                <form action="{{ route('user.delete',$user->id) }}" method="POST"
-                                    style="display:inline">
+                                <form action="{{ route('user.delete', $user->id) }}" method="POST"
+                                    style="display:inline-block;" onsubmit="return confirm('Yakin hapus user ini?')">
 
                                     @csrf
                                     @method('DELETE')
 
-                                    <button class="btn btn-danger btn-sm" onclick="return confirm('Yakin hapus user?')">
+                                    <button type="submit" class="btn btn-danger btn-sm">
                                         Delete
                                     </button>
-
                                 </form>
-
                             </td>
-
                         </tr>
 
-                        @endforeach
+                        @empty
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                Data user belum ada
+                            </td>
+                        </tr>
+
+                        @endforelse
 
                     </tbody>
-
                 </table>
 
             </div>
-
         </div>
 
     </div>
